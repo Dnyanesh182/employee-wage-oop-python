@@ -1,4 +1,4 @@
-# UC7 – Calculate Monthly Wage for Multiple Days
+# UC8 – Store Daily Wage Records and Use Iterator/Generator
 
 import random
 
@@ -14,6 +14,7 @@ class Employee:
         self._attendance = "Absent"
         self._daily_wage = 0
         self._monthly_wage = 0
+        self.daily_wage_records = []
 
     def check_attendance(self):
         is_present = random.randint(0, 1)
@@ -33,10 +34,18 @@ class Employee:
         for day in range(1, self.total_working_days + 1):
             self.check_attendance()
             daily_wage = self.calculate_daily_wage()
+            self.daily_wage_records.append(daily_wage)
             self._monthly_wage += daily_wage
             print(f"Day {day}: Attendance = {self._attendance}, Daily Wage = {daily_wage}")
 
-    def show_employee_details(self):
+    def get_wage_iterator(self):
+        return iter(self.daily_wage_records)
+
+    def wage_generator(self):
+        for wage in self.daily_wage_records:
+            yield wage
+
+    def show_employee_summary(self):
         print("\nEmployee Summary")
         print("Company Name:", Employee.company_name)
         print("Employee Name:", self.name)
@@ -45,6 +54,7 @@ class Employee:
         print("Wage Per Hour:", self.wage_per_hour)
         print("Working Hours Per Day:", self._working_hours)
         print("Total Working Days:", self.total_working_days)
+        print("Daily Wage Records:", self.daily_wage_records)
         print("Monthly Wage:", self._monthly_wage)
 
 
@@ -76,4 +86,13 @@ else:
     exit()
 
 employee1.calculate_monthly_wage()
-employee1.show_employee_details()
+employee1.show_employee_summary()
+
+print("\nDaily Wages using Iterator:")
+wage_iterator = employee1.get_wage_iterator()
+for wage in wage_iterator:
+    print(wage)
+
+print("\nDaily Wages using Generator:")
+for wage in employee1.wage_generator():
+    print(wage)
