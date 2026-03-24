@@ -1,17 +1,19 @@
-# UC6 – Extend Employee Types Using Inheritance
+# UC7 – Calculate Monthly Wage for Multiple Days
 
 import random
 
 class Employee:
     company_name = "BridgeLabz"
 
-    def __init__(self, name, emp_id, wage_per_hour):
+    def __init__(self, name, emp_id, wage_per_hour, total_working_days):
         self.name = name
         self.emp_id = emp_id
         self.wage_per_hour = wage_per_hour
+        self.total_working_days = total_working_days
         self._working_hours = 0
         self._attendance = "Absent"
         self._daily_wage = 0
+        self._monthly_wage = 0
 
     def check_attendance(self):
         is_present = random.randint(0, 1)
@@ -25,28 +27,36 @@ class Employee:
             self._daily_wage = self.wage_per_hour * self._working_hours
         else:
             self._daily_wage = 0
+        return self._daily_wage
+
+    def calculate_monthly_wage(self):
+        for day in range(1, self.total_working_days + 1):
+            self.check_attendance()
+            daily_wage = self.calculate_daily_wage()
+            self._monthly_wage += daily_wage
+            print(f"Day {day}: Attendance = {self._attendance}, Daily Wage = {daily_wage}")
 
     def show_employee_details(self):
-        print("\nEmployee Details")
+        print("\nEmployee Summary")
         print("Company Name:", Employee.company_name)
         print("Employee Name:", self.name)
         print("Employee ID:", self.emp_id)
         print("Employee Type:", self.__class__.__name__)
         print("Wage Per Hour:", self.wage_per_hour)
-        print("Working Hours:", self._working_hours)
-        print("Attendance:", self._attendance)
-        print("Daily Wage:", self._daily_wage)
+        print("Working Hours Per Day:", self._working_hours)
+        print("Total Working Days:", self.total_working_days)
+        print("Monthly Wage:", self._monthly_wage)
 
 
 class FullTimeEmployee(Employee):
-    def __init__(self, name, emp_id, wage_per_hour):
-        super().__init__(name, emp_id, wage_per_hour)
+    def __init__(self, name, emp_id, wage_per_hour, total_working_days):
+        super().__init__(name, emp_id, wage_per_hour, total_working_days)
         self._working_hours = 8
 
 
 class PartTimeEmployee(Employee):
-    def __init__(self, name, emp_id, wage_per_hour):
-        super().__init__(name, emp_id, wage_per_hour)
+    def __init__(self, name, emp_id, wage_per_hour, total_working_days):
+        super().__init__(name, emp_id, wage_per_hour, total_working_days)
         self._working_hours = 4
 
 
@@ -54,19 +64,16 @@ class PartTimeEmployee(Employee):
 name = input("Enter employee name: ")
 emp_id = int(input("Enter employee ID: "))
 wage_per_hour = float(input("Enter wage per hour: "))
+total_working_days = int(input("Enter total working days in month: "))
 employee_type = int(input("Enter employee type (1 for Full Time, 2 for Part Time): "))
 
 if employee_type == 1:
-    employee1 = FullTimeEmployee(name, emp_id, wage_per_hour)
+    employee1 = FullTimeEmployee(name, emp_id, wage_per_hour, total_working_days)
 elif employee_type == 2:
-    employee1 = PartTimeEmployee(name, emp_id, wage_per_hour)
+    employee1 = PartTimeEmployee(name, emp_id, wage_per_hour, total_working_days)
 else:
     print("Invalid employee type")
     exit()
 
-# attendance check and wage calculation
-employee1.check_attendance()
-employee1.calculate_daily_wage()
-
-# display details
+employee1.calculate_monthly_wage()
 employee1.show_employee_details()
