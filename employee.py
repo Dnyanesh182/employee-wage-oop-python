@@ -1,8 +1,15 @@
-# UC9 – Validate Employee Input with Typing and Pydantic
+# UC10 – Develop Final OOP-Based Employee Wage Management System
 
 import random
 from typing import Iterator, Generator
 from pydantic import BaseModel, field_validator
+
+
+def log_method_call(func):
+    def wrapper(*args, **kwargs):
+        print(f"\nExecuting: {func.__name__}")
+        return func(*args, **kwargs)
+    return wrapper
 
 
 class EmployeeInput(BaseModel):
@@ -57,38 +64,41 @@ class Employee:
         self.wage_per_hour: float = wage_per_hour
         self.total_working_days: int = total_working_days
         self._working_hours: int = 0
-        self._attendance: str = "Absent"
-        self._daily_wage: float = 0
-        self._monthly_wage: float = 0
-        self.daily_wage_records: list[float] = []
+        self.__attendance: str = "Absent"
+        self.__daily_wage: float = 0
+        self.__monthly_wage: float = 0
+        self.__daily_wage_records: list[float] = []
 
+    @log_method_call
     def check_attendance(self) -> None:
         is_present: int = random.randint(0, 1)
         if is_present == 1:
-            self._attendance = "Present"
+            self.__attendance = "Present"
         else:
-            self._attendance = "Absent"
+            self.__attendance = "Absent"
 
+    @log_method_call
     def calculate_daily_wage(self) -> float:
-        if self._attendance == "Present":
-            self._daily_wage = self.wage_per_hour * self._working_hours
+        if self.__attendance == "Present":
+            self.__daily_wage = self.wage_per_hour * self._working_hours
         else:
-            self._daily_wage = 0
-        return self._daily_wage
+            self.__daily_wage = 0
+        return self.__daily_wage
 
+    @log_method_call
     def calculate_monthly_wage(self) -> None:
         for day in range(1, self.total_working_days + 1):
             self.check_attendance()
             daily_wage: float = self.calculate_daily_wage()
-            self.daily_wage_records.append(daily_wage)
-            self._monthly_wage += daily_wage
-            print(f"Day {day}: Attendance = {self._attendance}, Daily Wage = {daily_wage}")
+            self.__daily_wage_records.append(daily_wage)
+            self.__monthly_wage += daily_wage
+            print(f"Day {day}: Attendance = {self.__attendance}, Daily Wage = {daily_wage}")
 
     def get_wage_iterator(self) -> Iterator[float]:
-        return iter(self.daily_wage_records)
+        return iter(self.__daily_wage_records)
 
     def wage_generator(self) -> Generator[float, None, None]:
-        for wage in self.daily_wage_records:
+        for wage in self.__daily_wage_records:
             yield wage
 
     def show_employee_summary(self) -> None:
@@ -100,8 +110,8 @@ class Employee:
         print("Wage Per Hour:", self.wage_per_hour)
         print("Working Hours Per Day:", self._working_hours)
         print("Total Working Days:", self.total_working_days)
-        print("Daily Wage Records:", self.daily_wage_records)
-        print("Monthly Wage:", self._monthly_wage)
+        print("Daily Wage Records:", self.__daily_wage_records)
+        print("Monthly Wage:", self.__monthly_wage)
 
 
 class FullTimeEmployee(Employee):
