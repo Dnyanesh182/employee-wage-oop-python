@@ -1,9 +1,9 @@
-# UC3 – Calculate Daily Wage Based on Random Attendance
+# UC4 – Initialize Employee Data through Constructor
 
 import random
 
 class Employee:
-    company_name = "BridgeLabz"   # class variable
+    company_name = "BridgeLabz"
 
     def __init__(self, name, emp_id, wage_per_hour, working_hours):
         self.name = name
@@ -43,10 +43,10 @@ emp_id = int(input("Enter employee ID: "))
 wage_per_hour = float(input("Enter wage per hour: "))
 working_hours = int(input("Enter working hours per day: "))
 
-# create object
+# object creation with constructor initialization
 employee1 = Employee(name, emp_id, wage_per_hour, working_hours)
 
-# check random attendance and calculate wage
+# attendance check and wage calculation
 employee1.check_attendance()
 employee1.calculate_daily_wage()
 
